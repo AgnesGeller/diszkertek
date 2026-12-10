@@ -1,4 +1,4 @@
-const APP_VERSION = '0.16.9';
+const APP_VERSION = '0.16.10';
 interface InstallPrompt extends Event {
   prompt(): Promise<void>;
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
@@ -23,13 +23,15 @@ if (installed()) markInstalled();
 window.addEventListener('beforeinstallprompt', (event) => {
   event.preventDefault();
   promptEvent = event as InstallPrompt;
+  if (guide.open) guide.close();
+  status('install-status', 'A telepítés elérhető. Nyomd meg a Telepítés gombot.');
 });
 window.addEventListener('appinstalled', () => {
   promptEvent = undefined;
   markInstalled();
 });
 function installationGuide(ua: string, platform: string, touchPoints: number): { title: string; message: string } {
-  const address = 'https://agnesgeller.github.io/erp/';
+  const address = new URL('./', location.href).href;
   if (/Viber|FBAN|FBAV|Instagram|Line\//i.test(ua)) return {
     title: 'Megnyitás telepítéshez',
     message: '1. A link menüjében válaszd a Megnyitás böngészőben lehetőséget.\n2. Az ott megnyíló Díszkertek oldalon nyomd meg a Telepítés gombot.\n\nWebcím: ' + address
@@ -54,6 +56,10 @@ function installationGuide(ua: string, platform: string, touchPoints: number): {
 document.getElementById('close-guide')!.addEventListener('click', () => guide.close());
 install.addEventListener('click', async () => {
   if (!promptEvent && installed()) { markInstalled(); return; }
+  if (!promptEvent && /Chrome|Chromium|Edg/.test(navigator.userAgent) && !/Viber|FBAN|FBAV|Instagram|Line\//i.test(navigator.userAgent)) {
+    status('install-status', 'A böngésző még nem ajánlotta fel a telepítést. Várj néhány másodpercet, majd nyomd meg újra a Telepítés gombot. Ha már telepítetted, a DÍSZKERTEK ikonról nyisd meg.');
+    return;
+  }
   if (!promptEvent) {
     const help = installationGuide(navigator.userAgent, navigator.platform, navigator.maxTouchPoints);
     document.getElementById('guide-title')!.textContent = help.title;

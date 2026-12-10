@@ -2,7 +2,7 @@
 
 **Integrált vállalatirányítási és ügyfélkapcsolati alkalmazás**
 
-[Alkalmazás megnyitása](https://agnesgeller.github.io/erp/) · **0.16.9**
+[Alkalmazás megnyitása](https://agnesgeller.github.io/diszkertek/) · **0.16.10**
 
 ## Mi használható?
 
@@ -22,6 +22,8 @@ A teljes ERP fejlesztése folyamatban van. [Szakaszolás és rendezés – rövi
 A referenciakészítésben külön választható az új munka és a korábbi szerkesztés. A Tovább csak léptet; az ERP-mentés külön gomb. Az irodai menü választás után becsukódik. A WordPress-kapcsolat ellenőrizhető; jóváhagyott referenciából piszkozat készíthető. A nyilvános közzététel külön megjelenési jóváhagyást és kézi megerősítést igényel.
 
 Az irodai kezdőlapon négy feladat közül választhatsz; a ritkább műveletek az **Iroda és beállítások** alatt találhatók.
+
+A Telepítés gomb Chrome-ban és Edge-ben a böngésző saját telepítőjét nyitja meg; a telepítést ott jóvá kell hagyni.
 
 ## Használati segítség
 

@@ -1,4 +1,4 @@
-const APP_VERSION = '0.16.9';
+const APP_VERSION = '0.16.10';
 const install = document.querySelector('#install');
 const update = document.querySelector('#update');
 const guide = document.querySelector('#install-guide');
@@ -20,13 +20,16 @@ if (installed())
 window.addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();
     promptEvent = event;
+    if (guide.open)
+        guide.close();
+    status('install-status', 'A telepítés elérhető. Nyomd meg a Telepítés gombot.');
 });
 window.addEventListener('appinstalled', () => {
     promptEvent = undefined;
     markInstalled();
 });
 function installationGuide(ua, platform, touchPoints) {
-    const address = 'https://agnesgeller.github.io/erp/';
+    const address = new URL('./', location.href).href;
     if (/Viber|FBAN|FBAV|Instagram|Line\//i.test(ua))
         return {
             title: 'Megnyitás telepítéshez',
@@ -56,6 +59,10 @@ document.getElementById('close-guide').addEventListener('click', () => guide.clo
 install.addEventListener('click', async () => {
     if (!promptEvent && installed()) {
         markInstalled();
+        return;
+    }
+    if (!promptEvent && /Chrome|Chromium|Edg/.test(navigator.userAgent) && !/Viber|FBAN|FBAV|Instagram|Line\//i.test(navigator.userAgent)) {
+        status('install-status', 'A böngésző még nem ajánlotta fel a telepítést. Várj néhány másodpercet, majd nyomd meg újra a Telepítés gombot. Ha már telepítetted, a DÍSZKERTEK ikonról nyisd meg.');
         return;
     }
     if (!promptEvent) {

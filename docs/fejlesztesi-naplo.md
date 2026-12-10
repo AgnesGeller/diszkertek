@@ -565,3 +565,13 @@ A főnöki irodai pipa utáni megrendelői kapu a tervben jelzett üzleti pontos
 - 40 kapcsolódó modell/gateway/UI/export/kivitelezési integráció/PWA teszt és teljes kiszolgáló-típusellenőrzés sikeres. Négy szintetikus PDF elkészült; a vezetői csomag 19 oldalas hosszúlistás próbája és minden oldal szerepfelirata ellenőrizve, borító és beszerzési oldal vizuálisan átnézve.
 - Az ERP saját gateway-jének 32-es éles alapjához ellenőrizve kizárólag a három munkacsomag-fájl került cserére; erp-gateway 33-as verzió ACTIVE. Auth-beállítás, adatbázis, titok és a többi alkalmazás változatlan. A frontend külön 0.16.9 kiadás.
 - Rövid magyar README és munkacsomag-használat frissítve. A jutalékarány, központi földtérfogat-ráhagyás és munkatársi színek továbbra is külön nyitott feladatok.
+
+
+## 2026. december 10. – Telepítés javítása az átnevezett webcímen (0.16.10)
+
+- A GitHub-repó neve diszkertek lett; a helyi ERP-mappa és a távoli repó azonos, 1439708637 azonosítójú projekt. A másik helyi diszkertek mappában régi weboldal és felhasználói módosítások vannak, azt nem módosítottuk.
+- Manifest: saját /diszkertek/ telepítési azonosító, relatív kezdőcím és hatókör, friss indítási verzió. A telepítési útmutató az aktuálisan megnyitott címből készül. A megosztási és canonical cím is az új helyre mutat.
+- Chrome/Edge alatt a Telepítés gomb a rendelkezésre álló natív telepítőt indítja. A böngésző ellenőrzésére várva nincs félrevezető menüútmutató vagy hamis sikerjelzés. A végleges jóváhagyást a böngésző kéri; néma automatikus telepítést nem állítunk.
+- Nincs adatbázis-, belépési vagy más alkalmazást érintő módosítás.
+
+- Fordítás és 24 célzott PWA/indulási teszt sikeres, köztük az átnevezett kezdőcím/hatókör, friss indítási verzió, helyes útmutatócím, egyszeri natív telepítés és a sikerjelzés böngésző-visszaigazoláshoz kötése.
